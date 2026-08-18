@@ -1,0 +1,102 @@
+# Terraform Multi-Environment AWS Lab
+
+## Overview
+
+This project demonstrates how to manage **DEV and PROD AWS infrastructure using Terraform** with reusable modules, remote state, and state locking.
+
+### Architecture
+
+```text
+                    GitHub
+                      |
+                Terraform Code
+                      |
+          +-----------+-----------+
+          |                       |
+        DEV                     PROD
+          |                       |
+      VPC Module              VPC Module
+      EC2 Module              EC2 Module
+          |                       |
+       AWS DEV                 AWS PROD
+```
+
+## Project Structure
+
+```text
+terraform-multi-env/
+│
+├── environments/
+│   ├── dev/
+│   │   ├── backend.tf
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   └── providers.tf
+│   │
+│   └── prod/
+│       ├── backend.tf
+│       ├── main.tf
+│       ├── variables.tf
+│       ├── outputs.tf
+│       └── providers.tf
+│
+└── modules/
+    ├── vpc/
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    │
+    └── ec2/
+        ├── main.tf
+        ├── variables.tf
+        └── outputs.tf
+```
+
+## What I Implemented
+
+* Created **reusable VPC and EC2 Terraform modules**.
+* Created separate **DEV and PROD environments**.
+* Used different VPC CIDRs for environment isolation.
+* Created AWS VPC, subnets, Internet Gateway, NAT Gateway, route tables and EC2.
+* Configured **S3 remote Terraform state**.
+* Used **S3 native state locking** with `use_lockfile = true`.
+* Used separate state files for DEV and PROD.
+* Restricted SSH access using my public IP with `/32`.
+* Used Git and GitHub for version control.
+* Added `.gitignore` to prevent Terraform state and local files from being committed.
+
+## Remote State
+
+```text
+S3 Bucket
+└── tf-app/
+    ├── dev/terraform.tfstate
+    └── prod/terraform.tfstate
+```
+
+This ensures **DEV and PROD have independent Terraform states**.
+
+## Common Commands
+
+```bash
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform destroy
+```
+
+## Interview Answer
+
+> **“I created a Terraform multi-environment AWS project for DEV and PROD. I used reusable VPC and EC2 modules so the same infrastructure code can be reused across environments. Each environment has separate configuration and remote S3 state. I also implemented S3 native state locking to prevent concurrent Terraform operations. The infrastructure is version-controlled using Git and GitHub, and SSH access is restricted using IP-based security group rules.”**
+
+### Key Concepts
+
+**Modules → Reusability**
+**DEV/PROD → Isolation**
+**S3 → Remote State**
+**S3 Lockfile → State Locking**
+**GitHub → Version Control**
+**Variables → Environment-specific Configuration**
